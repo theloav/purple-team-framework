@@ -2,7 +2,7 @@
 from __future__ import annotations
 
 import json
-from datetime import datetime, timezone
+from datetime import UTC, datetime
 from unittest.mock import AsyncMock, MagicMock, patch
 
 import pytest
@@ -51,7 +51,7 @@ async def test_health_check_returns_false_on_error(settings: Settings) -> None:
 async def test_get_alerts_builds_correct_query(settings: Settings) -> None:
     """Assert the ES query body has correct range filter and technique tag filter."""
     client = ElasticClient(settings)
-    since = datetime(2026, 1, 1, 12, 0, 0, tzinfo=timezone.utc)
+    since = datetime(2026, 1, 1, 12, 0, 0, tzinfo=UTC)
     technique_ids = ["T1059.001", "T1003.001"]
 
     captured_body: dict = {}
@@ -138,7 +138,7 @@ async def test_load_rule_from_ndjson(settings: Settings) -> None:
 @pytest.mark.asyncio
 async def test_count_alerts_returns_int(settings: Settings) -> None:
     client = ElasticClient(settings)
-    since = datetime(2026, 1, 1, tzinfo=timezone.utc)
+    since = datetime(2026, 1, 1, tzinfo=UTC)
 
     mock_resp = MagicMock()
     mock_resp.status_code = 200
@@ -157,7 +157,7 @@ async def test_count_alerts_returns_int(settings: Settings) -> None:
 async def test_get_alerts_returns_empty_on_404(settings: Settings) -> None:
     """Should gracefully return empty list when alerts index doesn't exist."""
     client = ElasticClient(settings)
-    since = datetime(2026, 1, 1, tzinfo=timezone.utc)
+    since = datetime(2026, 1, 1, tzinfo=UTC)
 
     mock_resp = MagicMock()
     mock_resp.status_code = 404

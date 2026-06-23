@@ -24,7 +24,7 @@ class CalderaClient:
         }
         self.client = httpx.AsyncClient(headers=self.headers, timeout=30)
 
-    async def __aenter__(self) -> "CalderaClient":
+    async def __aenter__(self) -> CalderaClient:
         return self
 
     async def __aexit__(self, *args: Any) -> None:

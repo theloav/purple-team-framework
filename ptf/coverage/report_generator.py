@@ -1,7 +1,5 @@
 from __future__ import annotations
 
-import json
-from datetime import datetime, timezone
 from pathlib import Path
 
 from ptf.core.models import CoverageReport, TechniqueResult
@@ -207,12 +205,12 @@ class ReportGenerator:
         top_gap_ids = [r.technique_id for r in report.critical_gaps[:5]]
 
         lines = [
-            f"## Purple Team Run Summary",
-            f"",
+            "## Purple Team Run Summary",
+            "",
             f"**Overall: {report.overall_coverage_pct:.1f}% detection rate ({detected}/{simulated} techniques)**",
-            f"",
-            f"| Metric | Value |",
-            f"|--------|-------|",
+            "",
+            "| Metric | Value |",
+            "|--------|-------|",
             f"| Simulated | {simulated} |",
             f"| Detected | {detected} |",
             f"| Missed | {simulated - detected} |",
@@ -225,14 +223,14 @@ class ReportGenerator:
             lines.append(f"| Worst tactic | {worst[0]} ({worst[1].coverage_pct:.0f}%) |")
 
         if top_gap_ids:
-            lines.append(f"")
+            lines.append("")
             lines.append(f"**Top gaps:** `{'`, `'.join(top_gap_ids)}`")
 
         if report.trending_up:
-            lines.append(f"")
+            lines.append("")
             lines.append(f"📈 **Newly detected:** `{'`, `'.join(report.trending_up)}`")
         if report.trending_down:
-            lines.append(f"")
+            lines.append("")
             lines.append(f"📉 **Newly missed:** `{'`, `'.join(report.trending_down)}`")
 
         return "\n".join(lines)

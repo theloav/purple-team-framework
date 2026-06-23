@@ -1,9 +1,10 @@
 """Tests for CalderaClient — all HTTP calls are mocked via pytest-mock."""
 from __future__ import annotations
 
-import pytest
-import httpx
 from unittest.mock import AsyncMock, MagicMock, patch
+
+import httpx
+import pytest
 
 from ptf.caldera.client import CalderaClient, CalderaClientError
 from ptf.caldera.operation_poller import OperationPoller, OperationTimeoutError

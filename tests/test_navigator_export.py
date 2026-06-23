@@ -2,15 +2,19 @@
 from __future__ import annotations
 
 import json
-import tempfile
-from datetime import datetime, timezone
+from datetime import UTC, datetime
 from pathlib import Path
 
 import pytest
 
-from ptf.core.models import CoverageReport, OperationResult, TacticCoverage, TechniqueResult
+from ptf.core.models import CoverageReport, OperationResult, TechniqueResult
 from ptf.coverage.calculator import ATTCK_MATRIX
-from ptf.coverage.navigator_export import NavigatorExporter, _COLOR_DETECTED, _COLOR_MISSED, _COLOR_NOT_SIMULATED
+from ptf.coverage.navigator_export import (
+    _COLOR_DETECTED,
+    _COLOR_MISSED,
+    _COLOR_NOT_SIMULATED,
+    NavigatorExporter,
+)
 
 
 def _make_result(tid: str, simulated: bool, detected: bool, tactic: str = "Execution") -> TechniqueResult:
@@ -31,12 +35,12 @@ def _make_report(technique_results: list[TechniqueResult]) -> CoverageReport:
         operation_id="op-test",
         operation_name="Test Op",
         adversary_profile="Test Profile",
-        started_at=datetime(2026, 1, 1, tzinfo=timezone.utc),
+        started_at=datetime(2026, 1, 1, tzinfo=UTC),
         technique_results=technique_results,
     )
     op.compute_stats()
     return CoverageReport(
-        generated_at=datetime(2026, 1, 1, 12, 0, 0, tzinfo=timezone.utc),
+        generated_at=datetime(2026, 1, 1, 12, 0, 0, tzinfo=UTC),
         operation_results=[op],
         overall_coverage_pct=op.detection_rate_pct,
         by_tactic={},

@@ -2,7 +2,7 @@ from __future__ import annotations
 
 import json
 import logging
-from datetime import datetime, timezone
+from datetime import UTC, datetime
 from pathlib import Path
 
 from ptf.core.models import (
@@ -233,7 +233,7 @@ class CoverageCalculator:
                     trending_down.append(r.technique_id)
 
         return CoverageReport(
-            generated_at=datetime.now(tz=timezone.utc),
+            generated_at=datetime.now(tz=UTC),
             operation_results=[operation_result],
             overall_coverage_pct=overall,
             by_tactic=tactic_map,

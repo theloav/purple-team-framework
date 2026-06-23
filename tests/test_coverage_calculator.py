@@ -1,9 +1,7 @@
 """Tests for CoverageCalculator — pure data transformation, no mocks needed."""
 from __future__ import annotations
 
-import json
-import tempfile
-from datetime import datetime, timezone
+from datetime import UTC, datetime
 from pathlib import Path
 
 import pytest
@@ -29,7 +27,7 @@ def _make_operation(technique_results: list[TechniqueResult], op_id: str = "op-0
         operation_id=op_id,
         operation_name="Test Operation",
         adversary_profile="Test Profile",
-        started_at=datetime(2026, 1, 1, 12, 0, 0, tzinfo=timezone.utc),
+        started_at=datetime(2026, 1, 1, 12, 0, 0, tzinfo=UTC),
         technique_results=technique_results,
     )
     op.compute_stats()

@@ -7,7 +7,16 @@
       "Bash(ptf run *)",
       "Bash(git init *)",
       "Bash(git remote *)",
-      "Bash(git add *)"
+      "Bash(git add *)",
+      "Bash(git branch *)",
+      "Bash(git commit -m ' *)",
+      "Bash(git push *)",
+      "Bash(gh run *)",
+      "Bash(curl -s \"https://api.github.com/repos/theloav/purple-team-framework/actions/runs?per_page=1\")",
+      "Bash(python3 -c \"import json,sys; runs=json.load\\(sys.stdin\\)['workflow_runs']; r=runs[0]; print\\('run_id:', r['id'], 'status:', r['status'], 'conclusion:', r['conclusion']\\)\")",
+      "Bash(curl -s \"https://api.github.com/repos/theloav/purple-team-framework/actions/runs/28017245259/jobs\")",
+      "Bash(python3 -c ' *)",
+      "Bash(ruff check *)"
     ]
   }
 }

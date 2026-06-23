@@ -27,7 +27,7 @@ class ElasticClient:
             "Content-Type": "application/json",
         }
 
-    async def __aenter__(self) -> "ElasticClient":
+    async def __aenter__(self) -> ElasticClient:
         return self
 
     async def __aexit__(self, *args: Any) -> None:

@@ -2,8 +2,7 @@ from __future__ import annotations
 
 import asyncio
 import logging
-from datetime import datetime, timezone
-from typing import Any
+from datetime import UTC, datetime
 
 from rich.progress import BarColumn, Progress, TextColumn, TimeRemainingColumn
 
@@ -62,7 +61,7 @@ class AlertPoller:
                         "detection_fired": fired,
                         "alert_id": alert_id,
                         "alert_name": alert_name,
-                        "fired_at": datetime.now(tz=timezone.utc) if fired else None,
+                        "fired_at": datetime.now(tz=UTC) if fired else None,
                         "gap": result.simulated and not fired,
                     })
                     progress.advance(task)

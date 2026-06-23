@@ -2,14 +2,14 @@ from __future__ import annotations
 
 import asyncio
 import sys
-from datetime import datetime, timezone
+from datetime import UTC, datetime
 from pathlib import Path
 
 import click
+from rich import box
 from rich.console import Console
 from rich.panel import Panel
 from rich.table import Table
-from rich import box
 
 from ptf.caldera.adversary_profiles import AdversaryProfileLoader
 from ptf.caldera.client import CalderaClient
@@ -147,7 +147,7 @@ async def _run_async(
 
         async with CalderaClient(settings) as caldera:
             # Upload profile → adversary_id
-            console.print(f"  Uploading adversary profile to Caldera...")
+            console.print("  Uploading adversary profile to Caldera...")
             try:
                 adversary_id = await caldera.upload_adversary_profile(adv_profile)
                 console.print(f"  [green]Adversary ID: {adversary_id}[/green]")
@@ -167,7 +167,7 @@ async def _run_async(
                 console.print(f"  [red]Failed to create operation: {e}[/red]")
                 continue
 
-            started_at = datetime.now(tz=timezone.utc)
+            started_at = datetime.now(tz=UTC)
 
             # Poll until done
             console.print(f"  Polling operation (timeout: {settings.caldera_operation_timeout_seconds}s)...")
@@ -178,7 +178,7 @@ async def _run_async(
                 console.print(f"  [yellow]⚠ {e}[/yellow]")
                 links = await caldera.get_operation_links(operation_id)
 
-        finished_at = datetime.now(tz=timezone.utc)
+        finished_at = datetime.now(tz=UTC)
 
         # Parse links → TechniqueResults
         tech_results = poller.parse_links_to_technique_results(links, adv_profile)
@@ -226,7 +226,7 @@ async def _run_async(
         _print_summary_table(coverage_report, op_result)
         console.print(reporter.generate_markdown_summary(coverage_report))
 
-        console.print(f"\n[bold green]Reports written:[/bold green]")
+        console.print("\n[bold green]Reports written:[/bold green]")
         console.print(f"  HTML:      {html_path}")
         console.print(f"  JSON:      {json_path}")
         console.print(f"  Navigator: {nav_path}")
@@ -415,6 +415,7 @@ def cmd_coverage(history_file: str) -> None:
         return
 
     import json
+
     from ptf.core.models import OperationResult
 
     raw = json.loads(path.read_text())
@@ -451,6 +452,7 @@ def cmd_coverage(history_file: str) -> None:
 def cmd_navigator(history_file: str, output: str) -> None:
     """Export ATT&CK Navigator layer from latest history entry."""
     import json
+
     from ptf.core.models import OperationResult
 
     path = Path(history_file)
@@ -470,7 +472,7 @@ def cmd_navigator(history_file: str, output: str) -> None:
     exporter = NavigatorExporter()
     exporter.export(report, output)
     console.print(f"[green]Navigator layer written to {output}[/green]")
-    console.print(f"Import at: [link]https://mitre-attack.github.io/attack-navigator/[/link]")
+    console.print("Import at: [link]https://mitre-attack.github.io/attack-navigator/[/link]")
 
 
 # ---------------------------------------------------------------------------
@@ -502,7 +504,7 @@ def profiles_list(profiles_dir: str) -> None:
 
     for p in profiles:
         tactics = ", ".join(sorted(set(t.get("tactic", "") for t in p.techniques)))
-        fname = loader.list_available(profiles_dir)
+        loader.list_available(profiles_dir)
         table.add_row(
             "—",
             p.name[:50],

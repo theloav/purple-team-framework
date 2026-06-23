@@ -6,8 +6,6 @@ from pathlib import Path
 
 from rich.console import Console
 
-from ptf.core.config import Settings
-
 from .client import ElasticClient
 
 logger = logging.getLogger(__name__)
