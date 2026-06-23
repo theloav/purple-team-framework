@@ -1,0 +1,102 @@
+version: "3.9"
+
+networks:
+  ptf-net:
+    driver: bridge
+
+volumes:
+  es-data:
+    driver: local
+  caldera-data:
+    driver: local
+
+services:
+
+  # ─────────────────────────────────────────────────────────────────────────
+  # Elasticsearch 8.x — security disabled for development simplicity
+  # ─────────────────────────────────────────────────────────────────────────
+  elasticsearch:
+    image: docker.elastic.co/elasticsearch/elasticsearch:8.12.0
+    container_name: ptf-elasticsearch
+    environment:
+      - discovery.type=single-node
+      - xpack.security.enabled=false
+      - xpack.security.http.ssl.enabled=false
+      - ES_JAVA_OPTS=-Xms1g -Xmx1g
+      - bootstrap.memory_lock=true
+    ulimits:
+      memlock:
+        soft: -1
+        hard: -1
+      nofile:
+        soft: 65536
+        hard: 65536
+    volumes:
+      - es-data:/usr/share/elasticsearch/data
+    ports:
+      - "9200:9200"
+      - "9300:9300"
+    networks:
+      - ptf-net
+    healthcheck:
+      test: ["CMD-SHELL", "curl -sf http://localhost:9200/_cluster/health || exit 1"]
+      interval: 15s
+      timeout: 10s
+      retries: 10
+      start_period: 60s
+    restart: unless-stopped
+
+  # ─────────────────────────────────────────────────────────────────────────
+  # Kibana — for detection rule management and dashboard visualization
+  # ─────────────────────────────────────────────────────────────────────────
+  kibana:
+    image: docker.elastic.co/kibana/kibana:8.12.0
+    container_name: ptf-kibana
+    environment:
+      - ELASTICSEARCH_HOSTS=http://elasticsearch:9200
+      - XPACK_SECURITY_ENABLED=false
+      - XPACK_ENCRYPTEDSAVEDOBJECTS_ENCRYPTIONKEY=a7a6311933d3503b89bc2dbc36572c33a6c10925682e591bffcab6911c06786d
+      - XPACK_REPORTING_ENCRYPTIONKEY=a7a6311933d3503b89bc2dbc36572c33a6c10925682e591bffcab6911c06786e
+      - XPACK_SECURITY_ENCRYPTIONKEY=a7a6311933d3503b89bc2dbc36572c33a6c10925682e591bffcab6911c06786f
+      - SERVER_PUBLICBASEURL=http://localhost:5601
+    ports:
+      - "5601:5601"
+    networks:
+      - ptf-net
+    depends_on:
+      elasticsearch:
+        condition: service_healthy
+    healthcheck:
+      test: ["CMD-SHELL", "curl -sf http://localhost:5601/api/status | grep -q '\"level\":\"available\"' || exit 1"]
+      interval: 20s
+      timeout: 15s
+      retries: 15
+      start_period: 120s
+    restart: unless-stopped
+
+  # ─────────────────────────────────────────────────────────────────────────
+  # MITRE Caldera — adversary simulation platform
+  # API key is set to ADMIN123 (default dev key)
+  # ─────────────────────────────────────────────────────────────────────────
+  caldera:
+    image: mitre/caldera:latest
+    container_name: ptf-caldera
+    environment:
+      - CALDERA_API_KEY=ADMIN123
+    command: ["python3", "server.py", "--insecure", "--build"]
+    volumes:
+      - caldera-data:/usr/src/app/data
+    ports:
+      - "8888:8888"
+      - "8443:8443"
+      - "7010:7010"   # TCP C2 listener
+      - "7011:7011"   # UDP C2 listener
+    networks:
+      - ptf-net
+    healthcheck:
+      test: ["CMD-SHELL", "curl -sf -H 'KEY: ADMIN123' http://localhost:8888/api/v2/health || exit 1"]
+      interval: 20s
+      timeout: 10s
+      retries: 15
+      start_period: 90s
+    restart: unless-stopped

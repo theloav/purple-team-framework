@@ -1,0 +1,45 @@
+name: Lazarus Group
+description: >
+  Simulates the destructive and espionage TTPs attributed to the Lazarus Group,
+  a North Korean state-sponsored threat actor responsible for the Sony Pictures
+  hack, WannaCry ransomware, and numerous financial theft operations against
+  banks, cryptocurrency exchanges, and defense contractors. Known for combining
+  destructive capabilities with intelligence gathering and financial theft.
+threat_actor: Lazarus
+caldera_profile_id: null
+
+techniques:
+  - id: T1190
+    name: Exploit Public-Facing Application
+    tactic: initial_access
+    caldera_ability_search: "exploit public facing"
+
+  - id: T1059.001
+    name: PowerShell
+    tactic: execution
+    caldera_ability_search: "powershell"
+
+  - id: T1003.001
+    name: LSASS Memory
+    tactic: credential_access
+    caldera_ability_search: "lsass dump"
+
+  - id: T1070.001
+    name: Clear Windows Event Logs
+    tactic: defense_evasion
+    caldera_ability_search: "clear event log"
+
+  - id: T1547.001
+    name: Registry Run Keys / Startup Folder
+    tactic: persistence
+    caldera_ability_search: "registry run"
+
+  - id: T1082
+    name: System Information Discovery
+    tactic: discovery
+    caldera_ability_search: "system info"
+
+  - id: T1041
+    name: Exfiltration Over C2 Channel
+    tactic: exfiltration
+    caldera_ability_search: "exfil c2"

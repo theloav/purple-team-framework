@@ -1,0 +1,50 @@
+name: APT29 Cozy Bear
+description: >
+  Simulates the credential access and lateral movement TTPs attributed to APT29
+  (Cozy Bear), focusing on techniques observed in the SolarWinds campaign and
+  subsequent intrusions targeting government and critical infrastructure sectors.
+  APT29 is a Russian intelligence-linked threat group known for stealthy,
+  long-dwell intrusions with sophisticated defense evasion capabilities.
+threat_actor: APT29
+caldera_profile_id: null
+
+techniques:
+  - id: T1078
+    name: Valid Accounts
+    tactic: initial_access
+    caldera_ability_search: "valid accounts"
+
+  - id: T1059.001
+    name: PowerShell
+    tactic: execution
+    caldera_ability_search: "powershell"
+
+  - id: T1003.001
+    name: LSASS Memory
+    tactic: credential_access
+    caldera_ability_search: "lsass dump"
+
+  - id: T1547.001
+    name: Registry Run Keys / Startup Folder
+    tactic: persistence
+    caldera_ability_search: "registry run"
+
+  - id: T1070.001
+    name: Clear Windows Event Logs
+    tactic: defense_evasion
+    caldera_ability_search: "clear event log"
+
+  - id: T1021.001
+    name: Remote Desktop Protocol
+    tactic: lateral_movement
+    caldera_ability_search: "rdp lateral"
+
+  - id: T1041
+    name: Exfiltration Over C2 Channel
+    tactic: exfiltration
+    caldera_ability_search: "exfil c2"
+
+  - id: T1082
+    name: System Information Discovery
+    tactic: discovery
+    caldera_ability_search: "system info"

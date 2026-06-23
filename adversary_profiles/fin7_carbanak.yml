@@ -1,0 +1,50 @@
+name: FIN7 Carbanak
+description: >
+  Simulates the financially motivated TTPs attributed to FIN7 (also known as
+  Carbanak Group), targeting retail, hospitality, and financial organizations.
+  FIN7 is known for sophisticated spearphishing campaigns, point-of-sale malware,
+  and extensive use of scheduled tasks and registry persistence for long-term access.
+  Their operations typically focus on financial data theft and payment card information.
+threat_actor: FIN7
+caldera_profile_id: null
+
+techniques:
+  - id: T1566.001
+    name: Spearphishing Attachment
+    tactic: initial_access
+    caldera_ability_search: "spearphishing attachment"
+
+  - id: T1059.003
+    name: Windows Command Shell
+    tactic: execution
+    caldera_ability_search: "cmd shell"
+
+  - id: T1053.005
+    name: Scheduled Task
+    tactic: persistence
+    caldera_ability_search: "scheduled task"
+
+  - id: T1112
+    name: Modify Registry
+    tactic: defense_evasion
+    caldera_ability_search: "modify registry"
+
+  - id: T1110.001
+    name: Password Guessing
+    tactic: credential_access
+    caldera_ability_search: "brute force"
+
+  - id: T1083
+    name: File and Directory Discovery
+    tactic: discovery
+    caldera_ability_search: "file discovery"
+
+  - id: T1005
+    name: Data from Local System
+    tactic: collection
+    caldera_ability_search: "local data collection"
+
+  - id: T1041
+    name: Exfiltration Over C2 Channel
+    tactic: exfiltration
+    caldera_ability_search: "exfil c2"

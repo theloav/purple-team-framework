@@ -1,0 +1,40 @@
+name: Generic Ransomware
+description: >
+  Simulates the common TTPs observed across modern ransomware operators including
+  LockBit, Conti, BlackCat/ALPHV, and Cl0p. This profile covers the full ransomware
+  kill chain: initial access via phishing, execution, persistence, defense evasion,
+  and the final impact phase of encrypting data and inhibiting recovery. Useful for
+  testing detection capabilities against ransomware-as-a-service (RaaS) operations.
+threat_actor: Ransomware
+caldera_profile_id: null
+
+techniques:
+  - id: T1566.001
+    name: Spearphishing Attachment
+    tactic: initial_access
+    caldera_ability_search: "spearphishing attachment"
+
+  - id: T1059.001
+    name: PowerShell
+    tactic: execution
+    caldera_ability_search: "powershell"
+
+  - id: T1053.005
+    name: Scheduled Task
+    tactic: persistence
+    caldera_ability_search: "scheduled task"
+
+  - id: T1070.001
+    name: Clear Windows Event Logs
+    tactic: defense_evasion
+    caldera_ability_search: "clear event log"
+
+  - id: T1486
+    name: Data Encrypted for Impact
+    tactic: impact
+    caldera_ability_search: "encrypt files"
+
+  - id: T1490
+    name: Inhibit System Recovery
+    tactic: impact
+    caldera_ability_search: "inhibit recovery vssadmin"
